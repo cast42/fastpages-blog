@@ -1,4 +1,4 @@
-FROM hamelsmu/fastpages-nbdev
+FROM hamelsmu/fastpages-nbdev@sha256:1e096f285fc31be51401a986301e8838db6ecad1643046e2d962e78fb3a817e2
 
 WORKDIR /fastpages
 COPY . .

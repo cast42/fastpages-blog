@@ -6,6 +6,9 @@ on:
   # no filters on pull requests, so intentionally left blank
   pull_request: 
 
+permissions:
+  contents: read
+
 jobs:     
   build-site:
     if: ( github.event.commits[0].message != 'Initial commit' ) || github.run_number > 1
@@ -13,7 +16,7 @@ jobs:
     steps:
 
     - name: Copy Repository Contents
-      uses: actions/checkout@master
+      uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
       with:
         persist-credentials: false
 
@@ -26,7 +29,7 @@ jobs:
         sudo chmod -R 777 .
 
     - name: Jekyll build
-      uses: docker://hamelsmu/fastpages-jekyll
+      uses: docker://hamelsmu/fastpages-jekyll@sha256:d35e5594229f126dc18595a0c83a5c1de5e43e3e91e6695206ecb601853cb704
       with:
         args: bash -c "gem install bundler && jekyll build -V --strict_front_matter --trace"
       env:
@@ -38,8 +41,8 @@ jobs:
         cp CNAME _site/ 2>/dev/null || :
 
     - name: Deploy
-      if: github.event_name	== 'push'
-      uses: peaceiris/actions-gh-pages@v3
+      if: github.event_name == 'push'
+      uses: peaceiris/actions-gh-pages@373f7f263a76c20808c831209c920827a82a2847 # v3
       with:
         deploy_key: ${{ secrets.SSH_DEPLOY_KEY }}
         publish_dir: ./_site
