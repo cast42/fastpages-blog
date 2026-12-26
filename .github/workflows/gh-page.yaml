@@ -2,6 +2,9 @@ name: GH-Pages Status
 on:
   page_build
   
+permissions:
+  contents: read
+
 jobs:
   see-page-build-payload:
     runs-on: ubuntu-latest
